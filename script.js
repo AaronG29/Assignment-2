@@ -106,27 +106,32 @@ function getStock() {
 
     let url = "https://api.polygon.io/v2/aggs/ticker/" + stock + "/range/1/day/" + start + "/" + end + "?adjusted=true&sort=asc&apiKey=" + polygonKey;
 
-    fetch(url)
-        .then(function(response) {
-            return response.json();
-        })
-        .then(function(data) {
-            let dates = [];
-            let prices = [];
+fetch(url)
+    .then(function(response) {
+        return response.json();
+    })
+    .then(function(data) {
 
-            for (let i = 0; i < data.results.length; i++) {
-                let normalDate = new Date(data.results[i].t);
-                dates.push(normalDate.toLocaleDateString());
-                prices.push(data.results[i].c);
-            }
+        if (!data.results) {
+            alert("No data found for that stock.");
+            return;
+        }
 
-            makeChart(dates, prices, stock);
-        })
-        .catch(function() {
-            alert("Stock did not load. Check the ticker or API key.");
-        });
+        let dates = [];
+        let prices = [];
+
+        for (let i = 0; i < data.results.length; i++) {
+            let normalDate = new Date(data.results[i].t);
+            dates.push(normalDate.toLocaleDateString());
+            prices.push(data.results[i].c);
+        }
+
+        makeChart(dates, prices, stock);
+    })
+.catch(function() {
+    alert("Stock did not load. Check the ticker or API key.");
+});
 }
-
 
 
 
