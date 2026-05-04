@@ -197,6 +197,104 @@ function getRedditStocks() {
 
 
 
+
+
+
+let allBreeds = [];
+function getDogPhotos() {
+    let slides = document.getElementById("dogSlides");
+
+    if (slides) {
+        fetch("https://dog.ceo/api/breeds/image/random/10")
+            .then(function(res) {
+                return res.json();
+            })
+            .then(function(data) {
+                slides.innerHTML = "";
+
+                for (let i = 0; i < data.message.length; i++) {
+                    let div = document.createElement("div");
+                    div.setAttribute("class", "swiper-slide");
+
+                    let img = document.createElement("img");
+                    img.setAttribute("src", data.message[i]);
+
+                    div.appendChild(img);
+                    slides.appendChild(div);
+                }
+
+                new Swiper(".swiper", {
+                    loop: true,
+                    navigation: {
+                        nextEl: ".swiper-button-next",
+                        prevEl: ".swiper-button-prev"
+                    }
+                });
+            });
+    }
+}
+
+
+
+
+
+
+
+function getDogBreeds() {
+    let box = document.getElementById("breedButtons");
+
+    if (box) {
+        fetch("https://api.thedogapi.com/v1/breeds")
+            .then(function(res) {
+                return res.json();
+            })
+            .then(function(data) {
+                allBreeds = data;
+
+                for (let i = 0; i < data.length; i++) {
+                    let btn = document.createElement("button");
+                    btn.innerHTML = data[i].name;
+                    btn.className = "breed-button";
+
+                    btn.onclick = function() {
+                        showBreedInfo(data[i].name.toLowerCase());
+                    };
+
+                    box.appendChild(btn);
+                }
+            });
+    }
+}
+
+
+
+
+
+function showBreedInfo(name) {
+    let info = document.getElementById("breedInfo");
+
+    if (info) {
+        for (let i = 0; i < allBreeds.length; i++) {
+            if (allBreeds[i].name.toLowerCase() === name) {
+
+                info.style.display = "block";
+
+                info.innerHTML = `
+                    <h2>${allBreeds[i].name}</h2>
+                    <p><b>Info:</b> ${allBreeds[i].temperament}</p>
+                    <p><b>Min Life:</b> ${allBreeds[i].life_span.split(" - ")[0]}</p>
+                    <p><b>Max Life:</b> ${allBreeds[i].life_span.split(" - ")[1]}</p>
+                `;
+
+                return;
+            }
+        }
+    }
+}
+
+
 setupAudio();
 getQuote();
 getRedditStocks();
+getDogPhotos();
+getDogBreeds();

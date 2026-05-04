@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dogs Page!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+
+
+
+
+
+    <ul class="nav">
+        <li><a href="main.html">Home Page</a></li>
+        <li><a href="stocks.html">Stocks Page</a></li>
+        <li><a href="dogs.html">Dogs Page</a></li>
+    </ul>
+
+
+
+    
+    <h1>Dog Page!</h1>
+    <div class="swiper">
+        <div class="swiper-wrapper" id="dogSlides"></div>
+
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+
+
+
+    <h2>Dog Breeds</h2>
+    <div id="breedButtons"></div>
+    <div id="breedInfo" class="breed-card"></div>
+    <div class="audio-box">
+        <h3>The Voice Commands!</h3>
+        <p>Say: Hello</p>
+        <p>Say: Change the color to pink</p>
+        <p>Say: Navigate to stocks</p>
+        <p>Say: Load Dog Breed beagle</p>
+        <button onclick="turnOnAudio()">Turn On Audio</button>
+        <button onclick="turnOffAudio()">Turn Off Audio</button>
+    </div>
+
+
+
+
+
+
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/annyang/2.6.1/annyang.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
