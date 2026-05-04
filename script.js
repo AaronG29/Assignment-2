@@ -72,19 +72,18 @@ function getQuote() {
     let box = document.getElementById("quoteBox");
 
     if (box) {
-        fetch("https://api.quotable.io/random")
+        fetch("https://dummyjson.com/quotes/random")
             .then(function(response) {
                 return response.json();
             })
             .then(function(data) {
-                box.innerHTML = '"' + data.content + '"<br><br>-' + data.author;
+                box.innerHTML = '"' + data.quote + '"<br><br>-' + data.author;
             })
             .catch(function() {
-                box.innerHTML = "Could not load quote.";
+                box.innerHTML = "If the stock isnt going up..... at least the dogs are still cute!!";
             });
     }
 }
-
 
 
 
